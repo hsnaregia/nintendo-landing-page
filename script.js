@@ -9,25 +9,47 @@ document.querySelectorAll('.bars').forEach((card) => {
   const info = card.querySelector('.inf');
   if (!image || !info) return;
 
+  const canHover = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches ?? false;
+
   const showInfo = () => {
     image.classList.replace('show', 'hide');
     info.classList.replace('hide', 'show');
+    card.setAttribute('aria-expanded', 'true');
   };
   const showImage = () => {
     info.classList.replace('show', 'hide');
     image.classList.replace('hide', 'show');
+    card.setAttribute('aria-expanded', 'false');
   };
 
-  card.addEventListener('mouseenter', showInfo);
-  card.addEventListener('mouseleave', showImage);
+  card.tabIndex = 0;
+  card.setAttribute('role', canHover ? 'group' : 'button');
+  card.setAttribute('aria-expanded', 'false');
+
+  if (canHover) {
+    card.addEventListener('mouseenter', showInfo);
+    card.addEventListener('mouseleave', showImage);
+  } else {
+    const toggleInfo = () => {
+      const isVisible = info.classList.contains('show');
+      if (isVisible) showImage();
+      else showInfo();
+    };
+
+    card.addEventListener('click', toggleInfo);
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleInfo();
+      }
+    });
+  }
+
   card.addEventListener('focusin', showInfo);
   card.addEventListener('focusout', (event) => {
     if (!card.contains(event.relatedTarget)) showImage();
   });
-  card.tabIndex = 0;
-  card.setAttribute('role', 'group');
 });
-
 const revealTargets = [
   document.querySelector('.container2'),
   document.querySelector('.container3'),
