@@ -6,7 +6,7 @@ A static promotional landing page concept for the Nintendo Switch, built with HT
 
 - Hero section introducing the console
 - Product and feature overview
-- Interactive feature cards with hover and keyboard-focus states
+- Interactive feature cards with hover, keyboard-focus, and touch-toggle states
 - Scroll-triggered section reveals using Intersection Observer
 - Smooth back-to-top control
 - Responsive layout and image-led presentation
@@ -43,3 +43,7 @@ nintendo-landing-page/
 ## Scope
 
 This is a front-end landing-page concept. The email field and promotional copy are presentation elements; there is no newsletter service, checkout, or Nintendo account integration.
+
+## Continuous Integration
+
+GitHub Actions runs `node --check script.js` on pull requests and pushes to `main`. The visual behavior should still be checked in desktop and touch browsers.
